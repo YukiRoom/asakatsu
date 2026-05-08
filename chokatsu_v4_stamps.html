@@ -1,0 +1,428 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body,html{background:#fff5f8}
+.app{font-family:'M PLUS Rounded 1c','Nunito',sans-serif;background:#fff5f8;min-height:100vh;padding:20px 16px 40px;max-width:680px;margin:0 auto}
+.sun-circle{width:60px;height:60px;background:#FFB347;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto;animation:sunpop 4s ease-in-out infinite}
+@keyframes sunpop{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.app-title{text-align:center;font-size:22px;font-weight:900;color:#E8547A;letter-spacing:2px;margin-top:8px}
+.app-sub{text-align:center;font-size:11px;color:#F4A1BB;letter-spacing:3px;margin-bottom:20px}
+.cloud{font-size:20px;animation:float 3s ease-in-out infinite;display:inline-block}
+.cloud2{animation-delay:1.5s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.toast-area{min-height:36px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.toast{background:#E8547A;color:#fff;font-size:13px;font-weight:700;padding:8px 22px;border-radius:20px;display:none;font-family:'M PLUS Rounded 1c',sans-serif}
+.toast.show{display:inline-block;animation:toastin .3s ease}
+@keyframes toastin{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
+.card{background:#fff;border-radius:24px;padding:18px;margin-bottom:14px;border:2px solid #FADADD;box-shadow:0 4px 20px rgba(232,84,122,.07)}
+.card-title{font-size:13px;font-weight:800;color:#E8547A;letter-spacing:.5px;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.name-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.inp{flex:1;min-width:120px;background:#fff5f8;border:2px solid #FADADD;border-radius:14px;padding:10px 14px;color:#555;font-family:'M PLUS Rounded 1c',sans-serif;font-size:14px;outline:none;transition:border-color .2s}
+.inp:focus{border-color:#F4A1BB}
+.inp::placeholder{color:#F4A1BB}
+.btn-pink{background:#E8547A;border:none;border-radius:14px;padding:10px 18px;font-family:'M PLUS Rounded 1c',sans-serif;font-size:13px;font-weight:800;color:#fff;cursor:pointer;transition:transform .15s,opacity .15s;white-space:nowrap}
+.btn-pink:hover{opacity:.88}
+.btn-pink:active{transform:scale(.95)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.chip{background:#fff5f8;border:2px solid #FADADD;border-radius:20px;padding:5px 13px;font-size:12px;font-weight:700;color:#E8547A;cursor:pointer;transition:all .18s;display:flex;align-items:center;gap:5px}
+.chip:hover,.chip.active{background:#FFE4EC;border-color:#E8547A}
+.chip .rm{color:#F4A1BB;font-size:12px;margin-left:2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.stat{background:#fff;border-radius:18px;padding:13px 8px;text-align:center;border:2px solid #FADADD}
+.snum{font-size:26px;font-weight:900;color:#E8547A}
+.slabel{font-size:9px;font-weight:700;color:#F4A1BB;margin-top:2px;letter-spacing:.3px}
+.rbar{margin-top:6px;background:#FADADD;border-radius:6px;height:6px;overflow:hidden}
+.rfill{height:100%;background:linear-gradient(90deg,#F4A1BB,#E8547A);border-radius:6px;transition:width .6s ease}
+.tabs{display:flex;gap:6px;margin-bottom:14px;background:#FFE4EC;border-radius:16px;padding:4px}
+.tab{flex:1;padding:9px 4px;text-align:center;font-size:12px;font-weight:800;font-family:'M PLUS Rounded 1c',sans-serif;border-radius:12px;cursor:pointer;color:#F4A1BB;transition:all .2s;border:none;background:transparent}
+.tab.on{background:#fff;color:#E8547A;box-shadow:0 2px 8px rgba(232,84,122,.15)}
+
+/* ===== CALENDAR ===== */
+.cal-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.cal-nav{background:#FFE4EC;border:none;border-radius:12px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#E8547A;font-size:18px;font-weight:900;transition:background .2s;user-select:none;font-family:monospace}
+.cal-nav:hover{background:#FADADD}
+.cal-month{font-size:17px;font-weight:900;color:#E8547A}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dl{text-align:center;font-size:10px;font-weight:800;color:#F4A1BB;padding:4px 0}
+.dl.sun-l{color:#FF8FAB}
+.dl.sat-l{color:#89B0FF}
+
+/* Calendar cells */
+.dc{position:relative;aspect-ratio:1;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;border:2px solid transparent;transition:all .15s;user-select:none;overflow:hidden}
+.dc.emp{cursor:default;background:transparent;border:none}
+.dc.hol-sun{background:#FFF0F3;color:#FFB3C6;cursor:default;border-color:#FFD6E0}
+.dc.hol-sat{background:#F0F4FF;color:#B3C6FF;cursor:default;border-color:#D6E0FF}
+.dc.hol-ph{background:#FFF8E0;color:#FFCA28;cursor:default;border-color:#FFE57A;position:relative}
+.hol-ph-badge{position:absolute;top:2px;right:2px;font-size:6px;background:#FFD700;color:#7a5000;border-radius:3px;padding:1px 3px;font-weight:800;line-height:1}
+.dc.wd{background:#fff;color:#777;border-color:#FADADD}
+.dc.wd:hover{border-color:#E8547A;background:#fff5f8;transform:scale(1.07)}
+.dc.td{border-color:#E8547A!important}
+.today-ring::after{content:'';position:absolute;inset:-3px;border-radius:14px;border:2px dashed #E8547A;pointer-events:none}
+
+/* ○ × big display */
+.dc.pa{background:#E8F8F0;border-color:#5CB87A}
+.dc.ab{background:#FFF0F0;border-color:#FFB3B3}
+
+/* stamp cell — fills the whole cell */
+.dc.st{background:#FFF8F0;border-color:#FFD166}
+.cell-stamp{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:clamp(18px,5vw,28px);
+  line-height:1;
+  animation:stin .35s cubic-bezier(.175,.885,.32,1.275);
+}
+@keyframes stin{0%{transform:scale(0) rotate(-15deg);opacity:0}100%{transform:scale(1) rotate(0deg);opacity:1}}
+.cell-wd-num{font-size:11px;font-weight:700;line-height:1;color:#777}
+/* plan symbols — large, fill cell */
+.cell-plan{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  width:100%;height:100%;gap:1px;
+}
+.plan-mark{font-size:clamp(16px,4.5vw,26px);font-weight:900;line-height:1}
+.plan-num{font-size:8px;font-weight:700;line-height:1}
+.pa .plan-mark{color:#3aaa6e}
+.pa .plan-num{color:#3aaa6e}
+.ab .plan-mark{color:#e05555}
+.ab .plan-num{color:#e05555}
+
+/* legend */
+.legend{display:grid;grid-template-columns:repeat(2,1fr);gap:5px 10px;margin-top:12px}
+.li{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;color:#aaa}
+.ld{width:14px;height:14px;border-radius:5px;flex-shrink:0}
+.cal-note{margin-top:10px;font-size:10px;color:#F4A1BB;text-align:center;line-height:1.8;font-weight:700}
+
+/* stamp tab */
+.stamp-center{text-align:center;padding:10px 0}
+.bigbtn{width:100px;height:100px;border-radius:50%;background:#E8547A;border:4px solid #FFB3C6;cursor:pointer;font-size:48px;display:flex;align-items:center;justify-content:center;transition:all .18s;margin:0 auto;box-shadow:0 6px 20px rgba(232,84,122,.3);animation:glow 2.5s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 6px 20px rgba(232,84,122,.3)}50%{box-shadow:0 6px 32px rgba(232,84,122,.55)}}
+.bigbtn:hover{transform:scale(1.09)}
+.bigbtn:active{transform:scale(.92)}
+.shint{font-size:12px;color:#F4A1BB;margin-top:10px;font-weight:700;letter-spacing:.5px}
+.td-info{font-size:13px;color:#aaa;margin-bottom:14px;text-align:center;font-weight:700}
+.stamp-label{font-size:11px;color:#F4A1BB;margin-top:6px;font-weight:700}
+
+/* history */
+.hlist{display:flex;flex-direction:column;gap:7px}
+.hi{display:flex;align-items:center;justify-content:space-between;background:#fff5f8;border:2px solid #FADADD;border-radius:14px;padding:10px 14px;font-size:13px}
+.hname{font-weight:800;color:#E8547A}
+.hdate{color:#F4A1BB;font-size:11px;font-weight:700}
+.none{color:#F4A1BB;font-size:13px;text-align:center;padding:20px;font-weight:700}
+.badge{display:inline-flex;align-items:center;gap:6px;background:#FFE4EC;border:2px solid #FADADD;border-radius:20px;padding:5px 14px;font-size:13px;font-weight:800;color:#E8547A;margin-bottom:14px}
+</style>
+
+<div class="app">
+  <div class="toast-area"><div class="toast" id="toast"></div></div>
+  <div style="display:flex;justify-content:center;align-items:center;gap:14px;margin-bottom:8px">
+    <span class="cloud">☁️</span>
+    <div class="sun-circle">☀️</div>
+    <span class="cloud cloud2">☁️</span>
+  </div>
+  <div class="app-title">朝活スタンプ帳 ✨</div>
+  <div class="app-sub">EVERY MORNING COUNTS</div>
+
+  <div class="card">
+    <div class="card-title">🌸 なまえを登録する</div>
+    <div class="name-row">
+      <input class="inp" id="ni" type="text" placeholder="なまえを入力..." maxlength="12"/>
+      <button class="btn-pink" id="addBtn">＋ 登録</button>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div id="userSec" style="display:none">
+    <div style="text-align:center">
+      <div class="badge">🌟 <span id="selName"></span> さん</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="snum" id="sTotal">0</div><div class="slabel">参加予定</div></div>
+      <div class="stat"><div class="snum" id="sStamp">0</div><div class="slabel">スタンプ済</div></div>
+      <div class="stat"><div class="snum" id="sRate">0%</div><div class="slabel">参加率</div><div class="rbar"><div class="rfill" id="rbar" style="width:0%"></div></div></div>
+    </div>
+    <div class="tabs">
+      <div class="tab on" id="t0" onclick="sw(0)">📅 カレンダー</div>
+      <div class="tab" id="t1" onclick="sw(1)">🔴 スタンプ</div>
+      <div class="tab" id="t2" onclick="sw(2)">📋 きろく</div>
+    </div>
+
+    <div id="p0" class="card">
+      <div class="cal-hdr">
+        <button class="cal-nav" id="prevBtn">‹</button>
+        <div class="cal-month" id="calM"></div>
+        <button class="cal-nav" id="nextBtn">›</button>
+      </div>
+      <div class="cg" id="cg"></div>
+      <div class="legend">
+        <div class="li"><div class="ld" style="background:#E8F8F0;border:2px solid #5CB87A"></div>参加予定 ○</div>
+        <div class="li"><div class="ld" style="background:#FFF0F0;border:2px solid #FFB3B3"></div>欠席予定 ×</div>
+        <div class="li"><div class="ld" style="background:#FFF8F0;border:2px solid #FFD166"></div>スタンプ済</div>
+        <div class="li"><div class="ld" style="background:#FFF0F3;border:2px solid #FFD6E0"></div>日曜（お休み）</div>
+        <div class="li"><div class="ld" style="background:#F0F4FF;border:2px solid #D6E0FF"></div>土曜（お休み）</div>
+        <div class="li"><div class="ld" style="background:#FFF8E0;border:2px solid #FFE57A"></div>祝日（お休み）</div>
+      </div>
+      <div class="cal-note">平日をクリック → 参加○ → 欠席× → なし</div>
+    </div>
+
+    <div id="p1" class="card" style="display:none;text-align:center">
+      <div class="card-title" style="justify-content:center">🌅 きょうの朝活</div>
+      <div class="td-info" id="tdInfo"></div>
+      <div class="stamp-center">
+        <div class="bigbtn" id="sbtn">⭐</div>
+        <div class="stamp-label" id="stampLabel"></div>
+        <div class="shint" id="shint">タップしてスタンプ！</div>
+      </div>
+    </div>
+
+    <div id="p2" class="card" style="display:none">
+      <div class="card-title">📋 参加きろく</div>
+      <div class="hlist" id="hlist"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SK='chokatsu_v5';
+let S={members:[],records:{},plans:{}};
+let cur=null,vy,vm;
+
+const HOLS=new Set([
+  '2024-01-01','2024-01-08','2024-02-11','2024-02-12','2024-02-23','2024-03-20',
+  '2024-04-29','2024-05-03','2024-05-04','2024-05-05','2024-05-06','2024-07-15',
+  '2024-08-11','2024-08-12','2024-09-16','2024-09-22','2024-09-23','2024-10-14',
+  '2024-11-03','2024-11-04','2024-11-23','2025-01-01','2025-01-13','2025-02-11',
+  '2025-02-23','2025-02-24','2025-03-20','2025-04-29','2025-05-03','2025-05-04',
+  '2025-05-05','2025-05-06','2025-07-21','2025-08-11','2025-09-15','2025-09-23',
+  '2025-10-13','2025-11-03','2025-11-23','2025-11-24','2026-01-01','2026-01-12',
+  '2026-02-11','2026-02-23','2026-03-20','2026-04-29','2026-05-03','2026-05-04',
+  '2026-05-05','2026-05-06','2026-07-20','2026-08-11','2026-09-21','2026-09-22',
+  '2026-09-23','2026-10-12','2026-11-03','2026-11-23'
+]);
+
+/* 日替わりスタンプ — 曜日×週で変化 */
+const STAMPS=[
+  ['🌸','🍀','🌈','⭐','🎀','🦋','🌺'],
+  ['🍓','🌻','🎵','💫','🌙','🦄','🍭'],
+  ['🎯','🌊','🍀','🌟','🎪','🦊','🎨'],
+  ['💎','🌷','🎠','✨','🍒','🌝','🎁'],
+];
+function getDayStamp(dateStr){
+  const d=new Date(dateStr);
+  const week=Math.floor((d.getDate()-1)/7);
+  const dow=d.getDay();
+  return STAMPS[week%4][dow];
+}
+function getTodayStamp(){return getDayStamp(tdKey())}
+
+const p2=n=>String(n).padStart(2,'0');
+function dk(y,m,d){return `${y}-${p2(m+1)}-${p2(d)}`}
+const today=new Date();
+function tdKey(){return dk(today.getFullYear(),today.getMonth(),today.getDate())}
+function isHol(y,m,d){return HOLS.has(dk(y,m,d))}
+function isWork(y,m,d){const dw=new Date(y,m,d).getDay();return dw!==0&&dw!==6&&!isHol(y,m,d)}
+
+async function load(){
+  try{const r=await window.storage.get(SK);if(r&&r.value)S=JSON.parse(r.value)}catch(e){}
+  const t=new Date();vy=t.getFullYear();vm=t.getMonth();
+  renderChips();
+}
+async function save(){try{await window.storage.set(SK,JSON.stringify(S))}catch(e){}}
+
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+
+function addMember(){
+  const inp=document.getElementById('ni');
+  const name=inp.value.trim();
+  if(!name){toast('なまえを入力してください');return}
+  if(S.members.includes(name)){toast('すでに登録されています');return}
+  S.members.push(name);
+  if(!S.records[name])S.records[name]={};
+  if(!S.plans[name])S.plans[name]={};
+  inp.value='';
+  save();renderChips();selectMember(name);
+}
+
+function renderChips(){
+  const el=document.getElementById('chips');el.innerHTML='';
+  S.members.forEach(name=>{
+    const c=document.createElement('div');
+    c.className='chip'+(cur===name?' active':'');
+    c.innerHTML=`${name} <span class="rm" data-n="${name}">✕</span>`;
+    c.addEventListener('click',e=>{if(!e.target.classList.contains('rm'))selectMember(name)});
+    el.appendChild(c);
+  });
+  document.querySelectorAll('.rm').forEach(r=>{
+    r.addEventListener('click',e=>{
+      e.stopPropagation();
+      const n=r.dataset.n;
+      S.members=S.members.filter(m=>m!==n);
+      if(cur===n){cur=null;document.getElementById('userSec').style.display='none'}
+      save();renderChips();
+    });
+  });
+}
+
+function selectMember(name){
+  cur=name;
+  if(!S.records[name])S.records[name]={};
+  if(!S.plans[name])S.plans[name]={};
+  document.getElementById('userSec').style.display='block';
+  document.getElementById('selName').textContent=name;
+  renderChips();renderCal();updateStats();renderToday();renderHistory();
+}
+
+function sw(i){
+  [0,1,2].forEach(j=>{
+    document.getElementById('t'+j).className='tab'+(j===i?' on':'');
+    document.getElementById('p'+j).style.display=j===i?'block':'none';
+  });
+  if(i===1)renderToday();
+  if(i===2)renderHistory();
+}
+
+document.getElementById('prevBtn').addEventListener('click',()=>{vm--;if(vm<0){vm=11;vy--}renderCal();updateStats()});
+document.getElementById('nextBtn').addEventListener('click',()=>{vm++;if(vm>11){vm=0;vy++}renderCal();updateStats()});
+document.getElementById('addBtn').addEventListener('click',addMember);
+document.getElementById('ni').addEventListener('keydown',e=>{if(e.key==='Enter')addMember()});
+
+function renderCal(){
+  const g=document.getElementById('cg');g.innerHTML='';
+  const labels=['日','月','火','水','木','金','土'];
+  const lcls=['sun-l','','','','','','sat-l'];
+  labels.forEach((l,i)=>{
+    const d=document.createElement('div');
+    d.className='dl'+(lcls[i]?' '+lcls[i]:'');
+    d.textContent=l;g.appendChild(d);
+  });
+  document.getElementById('calM').textContent=`${vy}年${vm+1}月`;
+  const first=new Date(vy,vm,1).getDay();
+  const days=new Date(vy,vm+1,0).getDate();
+  const pl=S.plans[cur]||{};const rc=S.records[cur]||{};
+  for(let i=0;i<first;i++){const e=document.createElement('div');e.className='dc emp';g.appendChild(e)}
+  for(let d=1;d<=days;d++){
+    const key=dk(vy,vm,d);
+    const dt=new Date(vy,vm,d);
+    const dw=dt.getDay();
+    const isT=(key===tdKey());
+    const wk=isWork(vy,vm,d);
+    const ph=isHol(vy,vm,d);
+    const c=document.createElement('div');
+
+    if(!wk){
+      let cls='dc ';
+      if(ph)cls+='hol-ph';
+      else if(dw===0)cls+='hol-sun';
+      else cls+='hol-sat';
+      c.className=cls;
+      let inner=`<span style="font-size:11px;font-weight:700">${d}</span>`;
+      if(ph)inner+=`<span class="hol-ph-badge">祝</span>`;
+      c.innerHTML=inner;
+    } else {
+      const st=rc[key];const plan=pl[key];
+      let cls='dc wd';
+      if(isT)cls+=' td today-ring';
+      if(st)cls+=' st';
+      else if(plan==='attend')cls+=' pa';
+      else if(plan==='absent')cls+=' ab';
+      c.className=cls;
+      if(st){
+        const emoji=getDayStamp(key);
+        c.innerHTML=`<span class="cell-stamp">${emoji}</span>`;
+      } else if(plan==='attend'){
+        c.innerHTML=`<div class="cell-plan"><span class="plan-mark">○</span><span class="plan-num">${d}</span></div>`;
+      } else if(plan==='absent'){
+        c.innerHTML=`<div class="cell-plan"><span class="plan-mark">×</span><span class="plan-num">${d}</span></div>`;
+      } else {
+        c.innerHTML=`<span class="cell-wd-num">${d}</span>`;
+      }
+      c.addEventListener('click',()=>togglePlan(key));
+    }
+    g.appendChild(c);
+  }
+}
+
+function togglePlan(key){
+  if(!cur)return;
+  if(S.records[cur][key]){toast('スタンプ済みです！');return}
+  const pl=S.plans[cur];
+  if(!pl[key])pl[key]='attend';
+  else if(pl[key]==='attend')pl[key]='absent';
+  else delete pl[key];
+  save();renderCal();updateStats();
+}
+
+function updateStats(){
+  if(!cur)return;
+  const pl=S.plans[cur]||{};const rc=S.records[cur]||{};
+  const days=new Date(vy,vm+1,0).getDate();
+  let planned=0,stamped=0;
+  for(let d=1;d<=days;d++){
+    const key=dk(vy,vm,d);
+    if(rc[key]){planned++;stamped++}
+    else if(pl[key]==='attend')planned++;
+  }
+  const rate=planned>0?Math.round(stamped/planned*100):0;
+  document.getElementById('sTotal').textContent=planned;
+  document.getElementById('sStamp').textContent=stamped;
+  document.getElementById('sRate').textContent=rate+'%';
+  document.getElementById('rbar').style.width=rate+'%';
+}
+
+function renderToday(){
+  if(!cur)return;
+  const key=tdKey();const rc=S.records[cur]||{};
+  const btn=document.getElementById('sbtn');
+  const hint=document.getElementById('shint');
+  const info=document.getElementById('tdInfo');
+  const lbl=document.getElementById('stampLabel');
+  const wk=isWork(today.getFullYear(),today.getMonth(),today.getDate());
+  const stamp=getTodayStamp();
+  if(!wk){
+    info.textContent='今日はお休みの日です 🌸';
+    btn.textContent='😴';btn.style.opacity='.4';btn.style.cursor='default';
+    hint.textContent='次の平日にまた会いましょう！';lbl.textContent='';
+  } else if(rc[key]){
+    info.textContent=`${today.getMonth()+1}月${today.getDate()}日 スタンプ済み！`;
+    btn.textContent=stamp;btn.style.opacity='.65';btn.style.cursor='default';
+    hint.textContent='今日もおつかれさまでした！🎉';lbl.textContent='';
+  } else {
+    const dw=['日','月','火','水','木','金','土'][today.getDay()];
+    info.textContent=`${today.getMonth()+1}月${today.getDate()}日（${dw}）`;
+    btn.textContent=stamp;btn.style.opacity='1';btn.style.cursor='pointer';
+    hint.textContent='タップしてスタンプ！';
+    lbl.textContent=`今日のスタンプ: ${stamp}`;
+  }
+}
+
+document.getElementById('sbtn').addEventListener('click',()=>{
+  if(!cur)return;
+  const key=tdKey();
+  const wk=isWork(today.getFullYear(),today.getMonth(),today.getDate());
+  if(!wk){toast('今日はお休みの日です🌸');return}
+  if(S.records[cur][key]){toast('すでにスタンプ済みです！');return}
+  S.records[cur][key]={time:new Date().toISOString()};
+  if(!S.plans[cur])S.plans[cur]={};
+  S.plans[cur][key]='attend';
+  save();
+  const stamp=getTodayStamp();
+  toast(stamp+' '+cur+'さん、おつかれさまでした！');
+  renderToday();renderCal();updateStats();renderHistory();
+});
+
+function renderHistory(){
+  if(!cur)return;
+  const rc=S.records[cur]||{};
+  const list=document.getElementById('hlist');list.innerHTML='';
+  const entries=Object.entries(rc).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,20);
+  if(!entries.length){list.innerHTML='<div class="none">まだきろくがありません 🌱</div>';return}
+  entries.forEach(([key,val])=>{
+    const time=val.time?new Date(val.time).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'}):'';
+    const stamp=getDayStamp(key);
+    const item=document.createElement('div');item.className='hi';
+    item.innerHTML=`<div><div class="hname">${cur} さん</div><div class="hdate">${key}${time?' ('+time+')':''}</div></div><span style="font-size:22px">${stamp}</span>`;
+    list.appendChild(item);
+  });
+}
+
+load();
+</script>
